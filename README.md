@@ -9,3 +9,12 @@ Static site for Monster Media (organic-first content & social media agency), dep
 `scripts/make-mobile-frames.sh` regenerates the mobile set from the desktop set.
 
 Preview locally: `cd site && python3 -m http.server 8000`, then open http://localhost:8000
+
+## Mobile tweaks
+
+`site/` is a built export, so mobile fixes are applied to the built files by
+`scripts/patch-mobile-film.py` (already applied; it refuses to run twice).
+It adds a lighter 960×540 frame set for phones (`frames/s`, built by
+`scripts/make-mobile-frames.sh`), removes canvas flicker, keeps scroll
+progress stable when the mobile address bar hides, and fills the empty
+bands around the film on phones with a blurred glow of the current frame.
